@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.pyc
+vars.json
+*.env
+.env
+wa_work/
+.DS_Store
+*.zip
