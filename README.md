@@ -1,5 +1,7 @@
 # AI Web Agent
 
+**Website: https://musman550.github.io/ai-web-agent/**  (3D walkthrough, live demo, install guide, Roman Urdu toggle)
+
 Autonomous AI browser agent for Chrome (Manifest V3) **plus** a standalone Python agent (Playwright).
 Give it a task in plain language - it inspects the page, plans, clicks, types, reads page code, recovers from failures and exports what it did as a replayable Python / Node / JSON script. Also includes **Batch Q&A**: paste many questions and auto-ask them on ChatGPT, Gemini, Claude, Grok, Perplexity, Copilot, DeepSeek or Mistral.
 
@@ -49,6 +51,7 @@ Cross-origin iframes (payment / CAPTCHA widgets) are not inspected; closed shado
 
 ## Project layout
 ```
+docs/index.html   # project website (GitHub Pages, single file, no dependencies)
 manifest.json  background.js  agent_page.js  agent.html/js/css  exporter.js
 popup.html/js/css  content.js  shared.js        # Batch Q&A
 python/web_agent.py  python/agent_page.js  python/replay_head.py
