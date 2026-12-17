@@ -7,3 +7,4 @@ vars.json
 wa_work/
 .DS_Store
 *.zip
+!docs/downloads/*.zip

@@ -7,6 +7,27 @@ Give it a task in plain language - it inspects the page, plans, clicks, types, r
 
 > Roman Urdu quick start: neeche "Install" dekhein, Settings mein API key daalein, kisi bhi site par task likhein.
 
+
+## v6: Auto Messenger + one-command install
+**Website:** https://musman550.github.io/ai-web-agent/  |  **Download:** https://musman550.github.io/ai-web-agent/downloads/ai-web-agent-extension.zip
+
+### Auto Messenger (no API key)
+Open a chat you are logged in to (Claude, ChatGPT, Gemini, Grok, Perplexity, DeepSeek, Mistral, Poe, Meta AI, Qwen, Kimi, HuggingChat... any other chat page works in *generic mode* through the popup), click the extension icon -> **Auto Messenger**:
+- write your **custom messages** (one per line; in order or random; variables `{n} {date} {time} {rand} {prev}`),
+- set the **seconds before the next message** (min/max for a random gap; `0` is allowed), **start after**, **max messages** (0 = unlimited),
+- **Start**: it types the message, presses Enter, waits for the reply, then shows a **countdown** (popup + floating on-page timer + tab title) and repeats,
+- **Pause / Resume, Send now, Stop**; log export (TXT/JSON/CSV).
+It waits for you to log in if the chat box is missing, detects usage-limit replies (pause, or wait N minutes and retry), retries on errors, and resumes after a page reload.
+Note: automating consumer chat websites can conflict with their terms and trigger limits - use realistic delays, and the official API for serious work.
+
+### Install (Chrome does not allow silent installs)
+- Download the ZIP from the website, unzip, `chrome://extensions` -> Developer mode -> Load unpacked.
+- Or run the installer (it downloads, unpacks to `~/AI-Web-Agent`, copies the path to the clipboard and opens `chrome://extensions`; you click *Load unpacked* once):
+  - macOS/Linux: `curl -fsSL https://musman550.github.io/ai-web-agent/downloads/install-mac-linux.sh | bash`
+  - Windows: download and double-click `install-windows.bat`
+- Updates: the popup shows an *Update available* banner when `docs/version.json` has a newer version; re-run the installer and press Reload on the extension card.
+- Maintainers: `bash scripts/build_release.sh` rebuilds `docs/downloads/ai-web-agent-extension.zip` and `docs/version.json`.
+
 ## Features
 - **Any website, any task**: page snapshot (interactive elements, forms, shadow DOM, hidden checkboxes, contenteditable), multi-action batches, self-correction.
 - **Autonomous brain**: plan + memory + history digest, escalating recovery (warning -> deep inspect with page code and screenshot -> new strategy -> diagnostic), unlimited steps (`maxSteps = 0`), resume after interruption.

@@ -13,7 +13,45 @@
     </div>
   </header>
 
+  <div id='upd' hidden></div>
   <div class='row' style='margin:0 0 10px'><button id='openAgent' class='primary'>Open Agent panel (any website)</button></div>
+  <div class='tabs'><button id='t_auto' class='on'>Auto Messenger</button><button id='t_batch'>Batch Q&amp;A</button></div>
+
+  <div id='tab-auto'>
+    <textarea id='am_msgs' placeholder='Har line = 1 custom message. Order mein loop hoga ya random. Variables: {n} {date} {time} {rand} {prev}'></textarea>
+    <div class='bigtimer'>
+      <div id='am_big'>--:--</div>
+      <div id='am_sub'>Idle</div>
+      <div class='bar'><div id='am_fill'></div></div>
+    </div>
+    <div class='grid3'>
+      <label>Next msg (sec) min<input id='am_dmin' type='number' min='0' step='0.5'></label>
+      <label>Next msg (sec) max<input id='am_dmax' type='number' min='0' step='0.5'></label>
+      <label>Start after (sec)<input id='am_start' type='number' min='0' step='0.5'></label>
+      <label>Max msgs (0 = unlimited)<input id='am_max' type='number' min='0'></label>
+      <label>Order<select id='am_order'><option value='seq'>In order (loop)</option><option value='random'>Random</option></select></label>
+      <label>Reply timeout (s)<input id='am_to' type='number' min='10'></label>
+      <label>On limit<select id='am_limit'><option value='pause'>Pause</option><option value='wait'>Wait + retry</option></select></label>
+      <label>Retry after (min)<input id='am_limmin' type='number' min='1'></label>
+    </div>
+    <div class='checks'>
+      <label><input id='am_wait' type='checkbox'> Reply ka wait karo, phir timer shuru</label>
+      <label><input id='am_overlay' type='checkbox'> Page par floating timer dikhao</label>
+    </div>
+    <div class='row'>
+      <button id='am_go' class='primary'>Start</button>
+      <button id='am_pause' disabled>Pause</button>
+      <button id='am_now' disabled>Send now</button>
+      <button id='am_stop' class='danger' disabled>Stop</button>
+    </div>
+    <div id='am_last'></div>
+    <div class='row'>
+      <button id='am_txt'>TXT</button><button id='am_json'>JSON</button><button id='am_csv'>CSV</button><button id='am_clear'>Clear log</button>
+    </div>
+    <p class='hint'>Is AI site ke tab (jahan aap login hain) par popup kholein, messages likhein, Start dabayein. API key nahi chahiye. Popup band karne par bhi chalta rahega; page par floating timer hota hai.</p>
+  </div>
+
+  <div id='tab-batch' hidden>
   <textarea id='qs' placeholder='Har line mein ek question paste karein...'></textarea>
   <div class='row meta'>
     <span id='count'>0 questions</span>
@@ -74,6 +112,7 @@
     <button id='md'>MD</button>
     <button id='json'>JSON</button>
     <button id='csv'>CSV</button>
+  </div>
   </div>
   <script src='shared.js'></script>
   <script src='popup.js'></script>

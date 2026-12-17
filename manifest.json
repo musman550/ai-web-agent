@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "AI Web Agent + Batch Q&A",
-  "version": "5.0.0",
-  "description": "Autonomous AI browser agent: any website, any task. Inspect page code, trusted input, plan+memory, queue/schedule, Python/Node export + bulk Q&A.",
+  "name": "AI Web Agent + Auto Messenger",
+  "version": "6.0.0",
+  "description": "Autonomous AI browser agent, plus Auto Messenger: custom messages with a countdown timer on any AI chat (no API key), bulk Q&A, Python/Node export.",
   "permissions": [
     "storage",
     "unlimitedStorage",
@@ -22,7 +22,17 @@
     "https://www.perplexity.ai/*",
     "https://copilot.microsoft.com/*",
     "https://chat.deepseek.com/*",
-    "https://chat.mistral.ai/*"
+    "https://chat.mistral.ai/*",
+    "https://poe.com/*",
+    "https://www.meta.ai/*",
+    "https://chat.qwen.ai/*",
+    "https://www.kimi.com/*",
+    "https://huggingface.co/chat/*",
+    "https://duck.ai/*",
+    "https://you.com/*",
+    "https://chat.z.ai/*",
+    "https://aistudio.google.com/*",
+    "https://www.bing.com/chat*"
   ],
   "action": {
     "default_popup": "popup.html",
@@ -39,7 +49,17 @@
         "https://www.perplexity.ai/*",
         "https://copilot.microsoft.com/*",
         "https://chat.deepseek.com/*",
-        "https://chat.mistral.ai/*"
+        "https://chat.mistral.ai/*",
+        "https://poe.com/*",
+        "https://www.meta.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://www.kimi.com/*",
+        "https://huggingface.co/chat/*",
+        "https://duck.ai/*",
+        "https://you.com/*",
+        "https://chat.z.ai/*",
+        "https://aistudio.google.com/*",
+        "https://www.bing.com/chat*"
       ],
       "js": [
         "shared.js",

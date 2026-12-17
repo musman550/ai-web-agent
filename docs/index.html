@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Web Agent - Autonomous browser agent for Chrome &amp; Python</title>
-<meta name="description" content="Open-source autonomous AI browser agent. Give it a task in plain language: it inspects any page, plans, clicks, types, reads page code and exports replayable Python/Node scripts. Chrome extension + Playwright agent + bulk Q&A.">
+<meta name="description" content="Open-source autonomous AI browser agent + Auto Messenger: custom messages with a countdown timer on Claude, ChatGPT, Gemini and more - no API key. Inspect pages, plan, click, type, export replayable Python/Node scripts. Free download.">
 <meta property="og:title" content="AI Web Agent - Autonomous browser agent">
 <meta property="og:description" content="Plain-language tasks on any website. Inspect, plan, act, verify, export. Chrome extension + Python agent. MIT licensed.">
 <meta property="og:type" content="website">
@@ -145,6 +145,42 @@ ol.steps li b{color:var(--tx)}
 details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 20px;margin-top:12px}
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--mut);margin-top:10px;font-size:15px}
+
+.btn.sm{padding:9px 16px}
+.hide-m{display:inline-flex}
+@media(max-width:700px){.hide-m{display:none}}
+@media(max-width:520px){.brand span:last-child{display:none}nav .wrap{gap:10px;padding:0 14px}nav .btn{padding:9px 13px}}
+.dl{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:38px}
+@media(max-width:900px){.dl{grid-template-columns:1fr}}
+.dlcard{padding:30px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(139,92,246,.14),rgba(0,212,255,.06));position:relative;overflow:hidden}
+.dlcard h3{font-size:24px;margin-bottom:6px}.dlcard p{color:var(--mut);margin-bottom:18px}
+.dlbig{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;font-size:17px;border-radius:14px}
+.dlbig svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.meta{margin-top:14px;font-size:13px;color:var(--mut)}
+.os{display:flex;gap:8px;margin-bottom:14px}.os .tab.rec::after{content:" (your system)";font-weight:400;opacity:.8}
+.note{margin-top:22px;padding:16px 18px;border-radius:14px;border:1px solid rgba(253,214,99,.4);background:rgba(253,214,99,.07);color:#e6d9a8;font-size:14px}
+.note b{color:#fde68a}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;counter-reset:z}
+.three .z{padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);counter-increment:z}
+.three .z::before{content:counter(z);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;margin-bottom:10px;background:var(--grad);font-weight:700}
+.three .z h4{font-size:16px;margin-bottom:4px}.three .z p{font-size:14px;color:var(--mut)}
+@media(max-width:800px){.three{grid-template-columns:1fr}}
+.amwrap{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+@media(max-width:900px){.amwrap{grid-template-columns:1fr}}
+.amdemo{perspective:1300px}
+.amcard{border-radius:22px;border:1px solid rgba(139,92,246,.45);background:rgba(10,14,26,.9);padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(139,92,246,.2);transform:rotateY(-8deg) rotateX(3deg);transition:transform .4s}
+.amcard:hover{transform:none}
+.amtop{display:flex;align-items:center;gap:20px}
+.ring{--p:0%;width:128px;height:128px;border-radius:50%;background:conic-gradient(var(--c1),var(--c2) calc(var(--p)/2),var(--c3) var(--p),rgba(255,255,255,.08) 0);display:grid;place-items:center;flex:none;box-shadow:0 0 40px rgba(139,92,246,.35)}
+.ring div{width:104px;height:104px;border-radius:50%;background:#0a0e1a;display:grid;place-items:center;text-align:center}
+.ring b{font:700 26px ui-monospace,Menlo,monospace}.ring small{display:block;font-size:10px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.amset{font-size:12px;color:var(--mut);display:grid;gap:6px}
+.amset span{padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.chat{margin-top:18px;height:190px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.bub{max-width:88%;padding:9px 13px;border-radius:14px;font-size:13px;animation:pop .35s ease both}
+.bub.me{align-self:flex-end;background:linear-gradient(120deg,rgba(0,212,255,.3),rgba(139,92,246,.35));border-bottom-right-radius:4px}
+.bub.ai{align-self:flex-start;background:rgba(255,255,255,.07);border-bottom-left-radius:4px;color:#cdd6f4}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
 /* footer */
 footer{padding:56px 0 70px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
 .final{padding:90px 0;text-align:center}
@@ -161,13 +197,15 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);color:var(--mut);fon
   <ul>
     <li><a href="#how" data-i18n="nav_how">How it works</a></li>
     <li><a href="#features" data-i18n="nav_feat">Features</a></li>
+    <li><a href="#auto" data-i18n="nav_auto">Auto Messenger</a></li>
     <li><a href="#demo" data-i18n="nav_demo">Live demo</a></li>
-    <li><a href="#install" data-i18n="nav_inst">Install</a></li>
+    <li><a href="#download" data-i18n="nav_dl">Download</a></li>
     <li><a href="#safety" data-i18n="nav_safe">Safety</a></li>
     <li><a href="#faq">FAQ</a></li>
   </ul>
   <button class="btn lang" id="lang" aria-label="Switch language">Roman Urdu</button>
-  <a class="btn pri" href="https://github.com/musman550/ai-web-agent" target="_blank" rel="noopener">GitHub</a>
+  <a class="btn hide-m" href="https://github.com/musman550/ai-web-agent" target="_blank" rel="noopener">GitHub</a>
+  <a class="btn pri" href="downloads/ai-web-agent-extension.zip" download id="navDl" data-i18n="nav_dlb">Download</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -176,10 +214,11 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);color:var(--mut);fon
     <h1><span data-i18n="h1a">Tell it the task.</span><br><span class="grad" data-i18n="h1b">It drives the browser.</span></h1>
     <p data-i18n="sub">An autonomous AI agent that inspects any page, plans, clicks, types, reads the page code, recovers from mistakes and exports everything as a replayable script. No step limits, no copy-paste.</p>
     <div class="cta">
-      <a class="btn pri" href="#install" data-i18n="cta1">Get started in 2 minutes</a>
-      <a class="btn" href="https://github.com/musman550/ai-web-agent" target="_blank" rel="noopener" data-i18n="cta2">View on GitHub</a>
+      <a class="btn pri" href="downloads/ai-web-agent-extension.zip" download id="heroDl" data-i18n="cta1">Download free (ZIP)</a>
+      <a class="btn" href="#auto" data-i18n="cta2">See Auto Messenger</a>
+      <a class="btn" href="https://github.com/musman550/ai-web-agent" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <div class="badges"><span class="badge">Manifest V3</span><span class="badge">Playwright</span><span class="badge">Claude / OpenAI / Ollama</span><span class="badge">isTrusted input</span></div>
+    <div class="badges"><span class="badge">Manifest V3</span><span class="badge">Playwright</span><span class="badge">Claude / OpenAI / Ollama</span><span class="badge">isTrusted input</span><span class="badge">Auto Messenger: no API key</span></div>
   </div>
   <div class="scene" id="scene" aria-label="3D illustration of an AI agent operating a browser window">
     <div class="orb" style="width:240px;height:240px;background:#8b5cf6;left:10%;top:10%"></div>
@@ -201,7 +240,7 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);color:var(--mut);fon
 <section style="padding-top:20px"><div class="wrap">
   <div class="stats reveal">
     <div class="stat"><b>&infin;</b><span data-i18n="s1">steps by default</span></div>
-    <div class="stat"><b>8</b><span data-i18n="s2">AI chat sites for bulk Q&amp;A</span></div>
+    <div class="stat"><b>15+</b><span data-i18n="s2">AI chat sites (any chat page in generic mode)</span></div>
     <div class="stat"><b>3</b><span data-i18n="s3">export formats (Py, Node, JSON)</span></div>
     <div class="stat"><b>190+</b><span data-i18n="s4">automated checks on real Chromium</span></div>
   </div>
@@ -237,6 +276,30 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);color:var(--mut);fon
   </div>
 </div></section>
 
+<section id="auto"><div class="wrap amwrap">
+  <div class="reveal">
+    <span class="tag" data-i18n="am_tag">New in v6</span>
+    <h2 data-i18n="am_h">Auto Messenger: your own chat, on a timer</h2>
+    <p class="lead" data-i18n="am_p">Write your custom messages once. The extension types them into the chat on Claude, ChatGPT, Gemini and more, presses Enter, waits for the reply, then counts down before the next one. No API key - it uses the tab where you are already logged in.</p>
+    <ul class="ticks">
+      <li><b data-i18n="am1b">Your messages</b> <span data-i18n="am1">in order or random, with {n} {date} {time} {rand} {prev} variables.</span></li>
+      <li><b data-i18n="am2b">A timer you can see</b> <span data-i18n="am2">in the popup, as a floating countdown on the page and in the tab title. 0 seconds is allowed.</span></li>
+      <li><b data-i18n="am3b">Full control</b> <span data-i18n="am3">Pause, Send now, Stop - plus max messages or unlimited.</span></li>
+      <li><b data-i18n="am4b">Self-managing</b> <span data-i18n="am4">waits for you to log in, detects usage limits (pause or wait and retry) and resumes after a page reload.</span></li>
+    </ul>
+  </div>
+  <div class="amdemo reveal">
+    <div class="amcard" aria-label="Simulated Auto Messenger">
+      <div class="amtop">
+        <div class="ring" id="ring"><div><span><b id="ringN">08</b><small>sec</small></span></div></div>
+        <div class="amset"><span>Next message in <b id="ringS">8s</b></span><span>Messages: 4 &middot; order: loop</span><span>Reply wait: on &middot; limit: pause</span></div>
+      </div>
+      <div class="chat" id="chat"></div>
+    </div>
+    <p class="sim" style="margin-top:12px" data-i18n="sim">Simulation for illustration - not a recording.</p>
+  </div>
+</div></section>
+
 <section id="demo"><div class="wrap">
   <div class="demo">
     <div class="reveal">
@@ -268,9 +331,39 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);color:var(--mut);fon
   <div class="cubescene" aria-hidden="true"><div class="cube"><div>Chrome</div><div>Python</div><div>Export</div><div>Claude</div><div>OpenAI</div><div>Ollama</div></div></div>
 </div></section>
 
+<section id="download"><div class="wrap">
+  <span class="tag" data-i18n="dl_tag">Download</span>
+  <h2 data-i18n="dl_h">Get it in under a minute</h2>
+  <p class="lead" data-i18n="dl_p">Free and open source. Works in Chrome, Edge, Brave and other Chromium browsers.</p>
+  <div class="dl">
+    <div class="dlcard reveal">
+      <h3>AI Web Agent <span class="grad" id="verTag">v6.0.0</span></h3>
+      <p data-i18n="dl_c">Extension: Agent, Auto Messenger, Bulk Q&amp;A, macros and exports in one ZIP (about 52 KB).</p>
+      <a class="btn pri dlbig" href="downloads/ai-web-agent-extension.zip" download id="dlMain"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg><span data-i18n="dl_btn">Download ZIP</span></a>
+      <div class="meta"><span data-i18n="dl_meta">MIT license &middot; no tracking &middot; updates are announced inside the extension</span></div>
+    </div>
+    <div class="dlcard reveal">
+      <h3 data-i18n="in_h">One-command installer</h3>
+      <p data-i18n="in_p">Downloads, unpacks, copies the folder path to your clipboard and opens chrome://extensions for you.</p>
+      <div class="os">
+        <button class="tab" data-os="win">Windows</button>
+        <button class="tab" data-os="nix">macOS / Linux</button>
+      </div>
+      <div id="os-win"><a class="btn dlbig sm" href="downloads/install-windows.bat" download id="winDl">install-windows.bat</a><div class="meta" data-i18n="in_win">Double-click it after downloading.</div></div>
+      <div id="os-nix" hidden><div class="code mono"><button class="copy" data-copy="curl -fsSL https://musman550.github.io/ai-web-agent/downloads/install-mac-linux.sh | bash">Copy</button>curl -fsSL https://musman550.github.io/ai-web-agent/downloads/install-mac-linux.sh | bash</div><div class="meta"><a href="downloads/install-mac-linux.sh" style="color:var(--c1)">Read the script first</a></div></div>
+    </div>
+  </div>
+  <div class="three">
+    <div class="z reveal"><h4 data-i18n="z1h">Download</h4><p data-i18n="z1p">Grab the ZIP (or run the installer - it does steps 1 and 2 for you).</p></div>
+    <div class="z reveal"><h4 data-i18n="z2h">Unzip</h4><p data-i18n="z2p">Extract anywhere you will keep it, for example Documents/AI-Web-Agent.</p></div>
+    <div class="z reveal"><h4 data-i18n="z3h">Load once</h4><p data-i18n="z3p">chrome://extensions &rarr; Developer mode &rarr; Load unpacked &rarr; pick the folder. Done.</p></div>
+  </div>
+  <div class="note reveal"><b data-i18n="nb">Why is the last click manual?</b> <span data-i18n="nt">Chrome does not let websites or scripts install an extension silently - that is a browser security rule, not a limitation of this project. The installer does everything else; you press "Load unpacked" once. A Chrome Web Store listing would enable true one-click installs, but this project is not published there. After installing, the extension checks this site for new versions and shows an Update banner.</span></div>
+</div></section>
+
 <section id="install"><div class="wrap">
-  <span class="tag" data-i18n="i_tag">Install</span>
-  <h2 data-i18n="i_h">Running in two minutes</h2>
+  <span class="tag" data-i18n="i_tag">Setup</span>
+  <h2 data-i18n="i_h">First run in two minutes</h2>
   <div class="tabs" role="tablist">
     <button class="tab on" data-p="p1">Chrome extension</button>
     <button class="tab" data-p="p2">Python agent</button>
@@ -329,6 +422,7 @@ https://generativelanguage.googleapis.com/v1beta/openai/</div>
     <div class="card tilt reveal"><h3 data-i18n="sf1h">Humans handle CAPTCHA and 2FA</h3><p data-i18n="sf1p">The agent never solves or bypasses CAPTCHAs, bot checks, OTP or emailed codes. It pauses and asks you.</p></div>
     <div class="card tilt reveal"><h3 data-i18n="sf2h">Your accounts, your rules</h3><p data-i18n="sf2p">Use it where you are allowed to automate and respect each site's terms. There is no bulk or fake-account feature.</p></div>
     <div class="card tilt reveal"><h3 data-i18n="sf3h">Untrusted page content</h3><p data-i18n="sf3p">Text on web pages is treated as data. The model is told to ignore instructions hidden in pages.</p></div>
+    <div class="card tilt reveal"><h3 data-i18n="sf5h">Check each site&rsquo;s terms</h3><p data-i18n="sf5p">Auto Messenger drives a normal logged-in chat page. Automating consumer chat sites (Claude.ai, ChatGPT...) can conflict with their terms and hit usage limits or account action. Use realistic delays; use the official API for production.</p></div>
     <div class="card tilt reveal"><h3 data-i18n="sf4h">Local by design</h3><p data-i18n="sf4p">Keys and variables stay in your browser storage. Turn Autopilot off to confirm risky clicks like payments or deletions.</p></div>
   </div>
 </div></section>
@@ -336,7 +430,10 @@ https://generativelanguage.googleapis.com/v1beta/openai/</div>
 <section id="faq"><div class="wrap">
   <span class="tag">FAQ</span>
   <h2 data-i18n="q_h">Questions</h2>
-  <details><summary>Do I need an API key?</summary><p>For Agent mode you need a model: an API key (Claude, OpenAI-compatible) or a local model via Ollama. Inspect, Macro and Bulk Q&amp;A work without a key.</p></details>
+  <details><summary>Does the download install itself?</summary><p>Almost. Chrome does not allow websites or scripts to install extensions silently. The installer downloads and unpacks everything and opens chrome://extensions; you click "Load unpacked" once. Updates: the extension shows a banner when a newer version is published here.</p></details>
+  <details><summary>Does Auto Messenger need an API key or a Claude login?</summary><p>No API key. It works inside a chat page you are already logged in to (Claude, ChatGPT, Gemini, Grok, Perplexity, DeepSeek and others; any other chat page works in generic mode via the popup). If you are logged out it waits and tells you to sign in.</p></details>
+  <details><summary>Is automating Claude.ai or ChatGPT allowed?</summary><p>Check the terms of the service you use. Many consumer chat sites restrict automated access outside their API, and heavy automation can trigger rate limits. Keep delays realistic and prefer the official API for anything serious.</p></details>
+  <details><summary>Do I need an API key?</summary><p>Not for Auto Messenger, Inspect, Macro or Bulk Q&amp;A. For Agent mode you need a model: an API key (Claude, OpenAI-compatible) or a local model via Ollama. Inspect, Macro and Bulk Q&amp;A work without a key.</p></details>
   <details><summary>Which sites does it work on?</summary><p>Normal http(s) pages. Not chrome:// pages or the Web Store. Cross-origin iframes (payment or CAPTCHA widgets) are not inspected.</p></details>
   <details><summary>Why does Chrome say "is being debugged"?</summary><p>Trusted input, eval and uploads use the Chrome debugger API. If DevTools is open on the tab, the agent falls back to synthetic events.</p></details>
   <details><summary>Can it run without limits?</summary><p>Steps are unlimited by default (token cost still applies). It will not bypass CAPTCHA/2FA, and the underlying AI model keeps its own rules.</p></details>
@@ -360,8 +457,8 @@ var UR = {
  nav_how:'Kaise kaam karta hai',nav_feat:'Features',nav_demo:'Live demo',nav_inst:'Install',nav_safe:'Safety',
  tag:'Open source - MIT - Chrome + Python',h1a:'Bas task batayein.',h1b:'Browser khud chalega.',
  sub:'Ek autonomous AI agent jo kisi bhi page ko inspect karta hai, plan banata hai, click/type karta hai, page ka code padhta hai, ghaltiyan khud theek karta hai aur har kaam ko replay hone wali script mein export karta hai. Koi step limit nahi.',
- cta1:'2 minute mein shuru karein',cta2:'GitHub par dekhein',
- s1:'default steps',s2:'AI chat sites (bulk Q&A)',s3:'export formats (Py, Node, JSON)',s4:'real Chromium par automated checks',
+ cta1:'Free download (ZIP)',cta2:'Auto Messenger dekhein',
+ s1:'default steps',s2:'AI chat sites (koi bhi chat page generic mode mein)',s3:'export formats (Py, Node, JSON)',s4:'real Chromium par automated checks',
  how_tag:'Kaise kaam karta hai',how_h:'Dekho. Plan karo. Karo. Check karo. Dohrao.',how_p:'Har step par agent page ka compact map padhta hai, faisla karta hai, 25 tak actions chalata hai aur result check karta hai. Atak jaye to khud escalate karta hai.',
  f1h:'Task',f1p:'Aap apni zubaan mein likhte hain ke kya karna hai.',f2h:'Inspect',f2p:'Elements, forms, shadow DOM, scripts aur API calls.',f3h:'Plan',f3p:'Plan banata hai, memory aur purane steps ka digest rakhta hai.',f4h:'Act',f4p:'Asli mouse/keyboard input, upload, tabs, JS aur HTTP.',f5h:'Verify',f5p:'Result padhta hai, alag tareeqe se retry karta hai, script export karta hai.',
  ft_tag:'Features',ft_h:'Kaam poora karne ke liye bana',ft_p:'Cards par mouse le jayein - project ko samajhna aur badalna aasan rakha gaya hai.',
@@ -377,12 +474,20 @@ var UR = {
  d_tag:'Live demo',d_h:'Agent ko chalte dekhein',d_p:'Side panel jaisa simulated log: thought, actions, results aur jahan insaan chahiye wahan pause.',
  d1b:'Batched actions',d1:'poora form ek hi reply mein.',d2b:'Self-verification',d2:'submit ke baad page khud padhta hai.',d3b:'Insaan loop mein',d3:'CAPTCHA, OTP aur 2FA bypass nahi karta, ruk kar poochta hai.',sim:'Samajhne ke liye simulation - recording nahi.',
  w_tag:'Har jagah',w_h:'Ek dimaag, kai surfaces',w_p:'Chrome extension, Python, macros, queues aur exports ek hi page library aur action set share karte hain.',
- i_tag:'Install',i_h:'Do minute mein shuru',
+ i_tag:'Setup',i_h:'Pehla run, do minute mein',
  sf_tag:'Zimmedar istemal',sf_h:'Taqatwar, lekin saaf hadood ke saath',sf_p:'Browser chalane wale agent ki honest hadood honi chahiye. Yeh built-in hain, optional nahi.',
  sf1h:'CAPTCHA aur 2FA insaan karta hai',sf1p:'Agent CAPTCHA, bot check, OTP ya email code solve/bypass nahi karta. Ruk kar aapse poochta hai.',
  sf2h:'Aapke accounts, aapke rules',sf2p:'Wahin use karein jahan automation allowed ho aur site ki terms ka ehtram karein. Bulk ya fake accounts ka feature nahi hai.',
  sf3h:'Page ka text untrusted',sf3p:'Web page ka text data maana jata hai. Model ko page mein chhupi hidayat ignore karne ko kaha gaya hai.',
  sf4h:'Local by design',sf4p:'Keys aur variables aapke browser storage mein rehte hain. Autopilot band karein to payment/delete jaise clicks par confirm aata hai.',
+ nav_auto:'Auto Messenger',nav_dl:'Download',nav_dlb:'Download',
+ am_tag:'v6 mein naya',am_h:'Auto Messenger: aapki apni chat, timer par',am_p:'Apne custom messages ek baar likhein. Extension unhein Claude, ChatGPT, Gemini waghera ki chat mein type karta hai, Enter dabata hai, reply ka intezar karta hai, phir agle message se pehle countdown chalata hai. API key nahi chahiye - jis tab mein aap login hain wahi use hota hai.',
+ am1b:'Aapke messages',am1:'order mein ya random, {n} {date} {time} {rand} {prev} variables ke saath.',am2b:'Nazar aane wala timer',am2:'popup mein, page par floating countdown aur tab title mein. 0 second bhi allowed hai.',am3b:'Poora control',am3:'Pause, Send now, Stop - aur max messages ya unlimited.',am4b:'Khud sambhalta hai',am4:'login ka intezar, usage limit detect (pause ya wait+retry) aur page reload ke baad resume.',
+ dl_tag:'Download',dl_h:'Ek minute se kam mein hasil karein',dl_p:'Free aur open source. Chrome, Edge, Brave aur dusre Chromium browsers mein chalta hai.',dl_c:'Extension: Agent, Auto Messenger, Bulk Q&A, macros aur exports ek ZIP mein (taqreeban 52 KB).',dl_btn:'ZIP download karein',dl_meta:'MIT license - koi tracking nahi - updates extension ke andar bataye jate hain',
+ in_h:'Ek command ka installer',in_p:'Download karta hai, unzip karta hai, folder ka path clipboard mein copy karta hai aur chrome://extensions khol deta hai.',in_win:'Download ke baad double-click karein.',
+ z1h:'Download',z1p:'ZIP lein (ya installer chalayein - woh step 1 aur 2 khud kar deta hai).',z2h:'Unzip',z2p:'Aisi jagah extract karein jahan rakhna ho, jaise Documents/AI-Web-Agent.',z3h:'Ek baar Load karein',z3p:'chrome://extensions - Developer mode - Load unpacked - folder chunein. Bas.',
+ nb:'Aakhri click manual kyun hai?',nt:'Chrome websites ya scripts ko extension khamoshi se install karne nahi deta - yeh browser ka security rule hai, is project ki limit nahi. Installer baqi sab kuch kar deta hai; aap sirf "Load unpacked" dabate hain. Chrome Web Store listing se one-click install mumkin hoti, lekin yeh project wahan published nahi hai. Install ke baad extension is site se naye version check karta hai aur Update banner dikhata hai.',
+ sf5h:'Har site ki terms dekhein',sf5p:'Auto Messenger normal logged-in chat page chalata hai. Consumer chat sites (Claude.ai, ChatGPT...) ko automate karna unki terms se takra sakta hai aur usage limit ya account action ho sakta hai. Realistic delay rakhein; serious kaam ke liye official API use karein.',
  q_h:'Sawalat',fin_h:'Apne browser ko dimaag dein.',fin_p:'Free, open source aur padhne mein aasan. Madad kare to repo ko star karein.',fin_b:'GitHub par kholein'
 };
 var lang = 'en';
@@ -502,6 +607,41 @@ function frame(){
   if(!RM) requestAnimationFrame(frame);
 }
 frame();
+
+
+/* ---------- download helpers ---------- */
+(function(){
+  var ua = (navigator.userAgent||'') + ' ' + (navigator.platform||'');
+  var os = /Win/i.test(ua) ? 'win' : 'nix';
+  var tabs = document.querySelectorAll('[data-os]');
+  function showOS(o){ tabs.forEach(function(b){ b.classList.toggle('on', b.dataset.os===o); }); document.getElementById('os-win').hidden = o!=='win'; document.getElementById('os-nix').hidden = o!=='nix'; }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ showOS(b.dataset.os); }); if(b.dataset.os===os) b.classList.add('rec'); });
+  showOS(os);
+  try{ fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){ if(j && j.version){ document.getElementById('verTag').textContent = 'v'+j.version; } }).catch(function(){}); }catch(e){}
+})();
+
+/* ---------- Auto Messenger demo (simulated) ---------- */
+(function(){
+  var MSG = ["Summarize today's AI news in 3 lines",'Translate "good morning" to Urdu','Give me one productivity tip','Explain recursion in one sentence'];
+  var RPL = ['1) Models get faster 2) Agents get tools 3) Costs keep dropping.','"Subah bakhair"','Do the hardest task first, for 25 minutes.','A function that solves a problem by calling itself on a smaller one.'];
+  var chat = document.getElementById('chat'), ring = document.getElementById('ring'), n = document.getElementById('ringN'), sEl = document.getElementById('ringS');
+  var i = 0, total = 8, left = total, state = 'wait', tm = null;
+  function bubble(c, t){ var d = document.createElement('div'); d.className = 'bub ' + c; d.textContent = t; chat.appendChild(d); while(chat.children.length > 6) chat.removeChild(chat.firstChild); }
+  function paint(){ n.textContent = String(Math.max(0, Math.ceil(left))).padStart(2,'0'); sEl.textContent = state==='wait' ? Math.max(0, Math.ceil(left)) + 's' : '...'; ring.style.setProperty('--p', state==='wait' ? ((1-left/total)*100).toFixed(1)+'%' : '100%'); }
+  var last = performance.now();
+  function tick(now){
+    var dt = Math.min(1, (now - last)/1000); last = now;
+    if(state==='wait'){
+      left -= dt;
+      if(left <= 0){ state='send'; paint(); bubble('me', MSG[i%MSG.length]); setTimeout(function(){ bubble('ai', RPL[i%RPL.length]); i++; left = total; state='wait'; }, 1700); }
+    }
+    paint();
+    if(!document.hidden) tm = requestAnimationFrame(tick); else { tm = null; }
+  }
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && !tm){ last = performance.now(); tm = requestAnimationFrame(tick); } });
+  bubble('me', MSG[0]); bubble('ai', RPL[0]); i = 1;
+  tm = requestAnimationFrame(tick);
+})();
 
 try{ var sv = localStorage.getItem('wa-lang'); if(sv==='ur'){ setLang('ur'); } else { startDemo(); } }catch(e){ startDemo(); }
 })();
