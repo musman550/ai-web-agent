@@ -52,7 +52,7 @@ const isWeb = t => { try { return !!t && /^https?:$/.test(new URL(t.url).protoco
 
 const send = async msg => {
   const t = await activeTab();
-  if (!isWeb(t)) throw new Error('Pehle kisi AI chat site ka tab kholein (http/https page)');
+  if (!isWeb(t)) throw new Error('Open an AI chat page (http/https) in this tab first');
   let r;
   try {
     r = await chrome.tabs.sendMessage(t.id, msg);
@@ -95,7 +95,7 @@ const render = () => {
 
 const download = kind => {
   const ok = GB.exportAs(kind, state.results, cfg.csvSafe);
-  if (!ok) $('status').textContent = 'Export ke liye results nahi hain';
+  if (!ok) $('status').textContent = 'No results to export';
 };
 
 const saveCfg = () => {
@@ -114,7 +114,7 @@ $('openAgent').addEventListener('click', async () => {
 
 $('start').addEventListener('click', async () => {
   const q = questions();
-  if (!q.length) { $('status').textContent = 'Koi question nahi'; return; }
+  if (!q.length) { $('status').textContent = 'No questions'; return; }
   saveCfg();
   try { await send({ cmd: 'start', questions: q, cfg }); } catch (e) { fail(e); }
 });
@@ -180,7 +180,7 @@ setInterval(render, 3000);
   const n = siteName(t);
   let hn = '';
   try { hn = new URL(t.url).hostname; } catch (e) {}
-  $('site').textContent = n ? 'Connected: ' + n : isWeb(t) ? 'Generic mode: ' + hn + ' (any AI chat page)' : 'Kisi AI chat site ka tab kholein';
+  $('site').textContent = n ? 'Connected: ' + n : isWeb(t) ? 'Generic mode: ' + hn + ' (any AI chat page)' : 'Open an AI chat page in this tab';
   $('site').className = n || isWeb(t) ? 'ok' : 'bad';
   readCfg();
   render();
@@ -246,7 +246,7 @@ const amFail = e => { $('am_sub').textContent = 'Error: ' + e.message; };
 ['am_order', 'am_limit', 'am_wait', 'am_overlay'].forEach(id => $(id).addEventListener('change', amSave));
 $('am_go').addEventListener('click', async () => {
   const cfg = amCfg();
-  if (!cfg.messages.length) { $('am_sub').textContent = 'Koi message nahi likha'; return; }
+  if (!cfg.messages.length) { $('am_sub').textContent = 'No message written yet'; return; }
   amSave();
   try { await send({ cmd: 'auto_start', cfg }); } catch (e) { amFail(e); }
 });

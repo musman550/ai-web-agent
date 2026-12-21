@@ -62,11 +62,11 @@ if [ "${DRY_RUN:-0}" = "1" ] && [ -z "${WA_TEST_REMOTE:-}" ]; then
   echo "[dry-run] would push to $REMOTE"; git log --oneline | head -3; exit 0
 fi
 if [ -n "${WA_TEST_REMOTE:-}" ]; then
-  git push -q "$REMOTE" main:main --force
+  git push -q "$REMOTE" main:main || { echo "Push rejected: the remote has commits you do not have (for example edits made on GitHub)."; echo "Run: git pull --rebase origin main --allow-unrelated-histories   then run this script again."; exit 1; }
 else
   B64="$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
   GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraheader GIT_CONFIG_VALUE_0="Authorization: Basic $B64" \
-    git push -q "$REMOTE" main:main --force
+    git push -q "$REMOTE" main:main || { echo "Push rejected: the remote has commits you do not have (for example edits made on GitHub)."; echo "Run: git pull --rebase origin main --allow-unrelated-histories   then run this script again."; exit 1; }
   gh_api PUT "/repos/$OWNER/$REPO/topics" "{\"names\":$TOPICS}" >/dev/null || true
   git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REMOTE"
 fi

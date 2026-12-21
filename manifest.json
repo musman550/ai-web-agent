@@ -36,7 +36,13 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "AI Batch Q&A"
+    "default_title": "AI Batch Q&A",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
   "content_scripts": [
     {
@@ -66,6 +72,15 @@
         "content.js"
       ],
       "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://musman550.github.io/ai-web-agent/*"
+      ],
+      "js": [
+        "site_probe.js"
+      ],
+      "run_at": "document_start"
     }
   ],
   "optional_host_permissions": [
@@ -76,5 +91,13 @@
   },
   "side_panel": {
     "default_path": "agent.html"
-  }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "114",
+  "homepage_url": "https://musman550.github.io/ai-web-agent/"
 }

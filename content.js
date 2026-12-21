@@ -111,7 +111,7 @@
       await sleep(400);
       if (flat(textOf(box)).includes(flat(text).slice(0, 20))) return;
     }
-    throw new Error('Input box fill nahi hua');
+    throw new Error('Could not fill the chat input');
   };
 
   const sentOk = async prev => {
@@ -135,13 +135,13 @@
       await sleep(250);
     }
     const box = first(SEL.input);
-    if (!box) throw new Error('Send button nahi mila');
+    if (!box) throw new Error('Send button not found');
     box.focus();
     const o = { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true };
     box.dispatchEvent(new KeyboardEvent('keydown', o));
     box.dispatchEvent(new KeyboardEvent('keypress', o));
     box.dispatchEvent(new KeyboardEvent('keyup', o));
-    if (!(await sentOk(prev))) throw new Error('Question send nahi hua');
+    if (!(await sentOk(prev))) throw new Error('Message was not sent');
   };
 
   const lastText = () => {
@@ -165,7 +165,7 @@
       last = txt;
       if (stable >= cfg.settle) return txt;
     }
-    throw new Error('Timeout: jawab nahi aaya');
+    throw new Error('Timeout: no reply received');
   };
 
   const ask = async (q, cfg) => {
@@ -243,19 +243,19 @@
     if (m.cmd && m.cmd.indexOf('auto_') === 0) return autoHandle(m);
     if (m.cmd === 'stop') { stopped = true; return { ok: true }; }
     if (m.cmd === 'ping') return { ok: true, busy, host: location.hostname };
-    if (busy) return { ok: false, reason: 'Run pehle se chal raha hai' };
-    if (await other()) return { ok: false, reason: 'Dusre tab mein run active hai' };
+    if (busy) return { ok: false, reason: 'A run is already active in this tab' };
+    if (await other()) return { ok: false, reason: 'A run is active in another tab' };
     const cfg = GB.normCfg(m.cfg);
     if (m.cmd === 'start') {
       const questions = (m.questions || []).filter(Boolean);
-      if (!questions.length) return { ok: false, reason: 'Koi question nahi' };
+      if (!questions.length) return { ok: false, reason: 'No questions provided' };
       st = { status: 'running', total: questions.length, index: 0, results: [], error: '', questions, cfg, host: location.hostname, hb: Date.now() };
       launch(range(0, questions.length));
       return { ok: true };
     }
     const d = await chrome.storage.local.get('gbqa');
     const old = d.gbqa;
-    if (!old || !old.questions) return { ok: false, reason: 'Resume ke liye pichla run nahi mila' };
+    if (!old || !old.questions) return { ok: false, reason: 'Nothing to resume (no previous run)' };
     st = Object.assign({}, old, { cfg, results: (old.results || []).slice(), host: location.hostname });
     if (m.cmd === 'resume') {
       if (st.results.length >= st.questions.length) return { ok: false, reason: 'Sab questions complete hain' };
@@ -264,7 +264,7 @@
     }
     if (m.cmd === 'retryFailed') {
       const idx = st.results.map((r, i) => (r && !r.ok ? i : -1)).filter(i => i >= 0);
-      if (!idx.length) return { ok: false, reason: 'Koi failed question nahi' };
+      if (!idx.length) return { ok: false, reason: 'No failed questions' };
       launch(idx);
       return { ok: true };
     }
@@ -343,7 +343,7 @@
     const t0 = Date.now();
     while (!first(SEL.input)) {
       if (stopped) throw new Error('stopped');
-      if (Date.now() - t0 > cfg.loginWaitSec * 1000) throw new Error('Input box nahi mila - login karein ya chat page kholein');
+      if (Date.now() - t0 > cfg.loginWaitSec * 1000) throw new Error('Chat input not found - log in or open a chat page');
       if (Date.now() - t0 > 4000 && AU.status !== 'login') { AU.status = 'login'; AU.error = 'Login required - please sign in to this site (waiting)'; await asave(); }
       await sleepRaw(1000);
     }
@@ -407,7 +407,7 @@
           AU.errors = (AU.errors || 0) + 1;
           AU.error = e.message;
           pushLog({ q: msg, a: '', ok: false, err: e.message });
-          if (errStreak >= cfg.maxErrors) throw new Error('Bar bar error: ' + e.message);
+          if (errStreak >= cfg.maxErrors) throw new Error('Repeated errors: ' + e.message);
           await waitNext(Math.min(30000, 3000 * errStreak), 'waiting');
           continue;
         }
@@ -526,14 +526,14 @@
   const autoHandle = async m => {
     switch (m.cmd) {
       case 'auto_start': {
-        if (busy) return { ok: false, reason: 'Run pehle se chal raha hai' };
+        if (busy) return { ok: false, reason: 'A run is already active in this tab' };
         const d = await chrome.storage.local.get(AUTO_KEY);
         const o = d[AUTO_KEY];
         let rid = null;
         try { rid = sessionStorage.getItem('wa-auto-run'); } catch (e) {}
-        if (o && o.active && Date.now() - (o.hb || 0) < STALE_MS && o.runId !== rid) return { ok: false, reason: 'Dusre tab mein Auto Messenger active hai' };
+        if (o && o.active && Date.now() - (o.hb || 0) < STALE_MS && o.runId !== rid) return { ok: false, reason: 'Auto Messenger is already running in another tab' };
         const cfg = normAuto(m.cfg);
-        if (!cfg.messages.length) return { ok: false, reason: 'Koi message nahi' };
+        if (!cfg.messages.length) return { ok: false, reason: 'No messages provided' };
         const runId = String(Date.now());
         AU = { active: true, runId, status: 'starting', sent: 0, nextAt: 0, waitTotal: 0, pausedLeft: 0, lastQ: '', lastA: '', lastIdx: -1, error: '', errors: 0, log: [], cfg, host: location.hostname, startedAt: Date.now(), hb: Date.now() };
         try { sessionStorage.setItem('wa-auto-run', runId); } catch (e) {}

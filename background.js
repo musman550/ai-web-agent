@@ -1,3 +1,5 @@
+// Set to true by scripts/build_store.sh: Chrome Web Store edition (no debugger permission, no eval/cdp/upload).
+const STORE = false;
 const DEF = {
   provider: 'anthropic', model: 'claude-sonnet-5-5', apiKey: '', baseUrl: 'https://api.openai.com/v1',
   maxSteps: 0, stepDelay: 300, maxActions: 25, screenshots: false, autoVision: true, autopilot: true,
@@ -27,11 +29,11 @@ const SYS = (cfg, varNames) => `You are an autonomous browser agent with full co
 Reply with ONE JSON object only (no markdown, no prose outside JSON):
 {"thought":"short reasoning","plan":["optional: full plan or updated plan"],"remember":"optional: facts to keep (urls, ids, found data)","actions":[ ... ]}
 ACTIONS (element ids come from the LATEST snapshot only):
-Page: {"a":"click","id":N} {"a":"type","id":N,"text":"...","submit":false,"clear":true} {"a":"select","id":N,"value":"option text"} {"a":"check","id":N,"checked":true} {"a":"press","key":"Enter|Tab|Escape|ArrowDown"} {"a":"scroll","dir":"down|up|top|bottom"} {"a":"hover","id":N} {"a":"upload","id":N,"files":["/abs/path"]}
+Page: {"a":"click","id":N} {"a":"type","id":N,"text":"...","submit":false,"clear":true} {"a":"select","id":N,"value":"option text"} {"a":"check","id":N,"checked":true} {"a":"press","key":"Enter|Tab|Escape|ArrowDown"} {"a":"scroll","dir":"down|up|top|bottom"} {"a":"hover","id":N}${STORE ? '' : ' {"a":"upload","id":N,"files":["/abs/path"]}'}
 Navigate: {"a":"goto","url":"https://..."} {"a":"back"} {"a":"new_tab","url":"..."} {"a":"tabs"} {"a":"switch_tab","i":N} {"a":"close_tab","i":N}
 Wait: {"a":"wait","ms":1500} {"a":"wait_for","text":"..."} (or "selector":"css", "gone":true)
 Read/inspect (results come back to you): {"a":"extract","id":N|"sel":"css"|"what":"links"|"list":"css","attr":"href"} {"a":"page_info"} (forms, scripts, frameworks, storage keys, recent API calls) {"a":"get_source","sel":"css","max":20000,"scripts":false} (HTML or inline JS) {"a":"screenshot"} (you get a picture next turn)
-Code/network: {"a":"eval","code":"JS expression run in the page"} {"a":"http","url":"...","method":"GET","headers":{},"body":"..."} {"a":"cdp","method":"Domain.method","params":{}}
+${STORE ? 'Network: {"a":"http","url":"...","method":"GET","headers":{},"body":"..."}' : 'Code/network: {"a":"eval","code":"JS expression run in the page"} {"a":"http","url":"...","method":"GET","headers":{},"body":"..."} {"a":"cdp","method":"Domain.method","params":{}}'}
 Control: {"a":"ask_user","question":"...","kind":"captcha|otp|password|info"} {"a":"done","result":"final answer / summary"} {"a":"fail","reason":"..."}
 RULES:
 - Be autonomous: decide, act, verify, adapt. Do not ask the user for things you can find or do yourself. Make a plan first for multi-step tasks and update it when things change.
@@ -92,7 +94,7 @@ function mask(text) {
 
 // ---------- debugger (trusted input, eval, raw CDP) ----------
 async function dbg(tabId) {
-  if (!chrome.debugger) return false;
+  if (STORE || !chrome.debugger) return false;
   if (DBG.has(tabId)) return true;
   try { await chrome.debugger.attach({ tabId }, '1.3'); DBG.add(tabId); return true; }
   catch (e) { if (/already attached/i.test(e.message)) { DBG.add(tabId); return true; } return false; }
@@ -261,6 +263,8 @@ async function execAction(a, snap, cfg) {
   } else if (k === 'screenshot') {
     RUN.forceImage = true;
     res = { ok: true, msg: 'screenshot will be attached to the next snapshot' };
+  } else if (STORE && /^(eval|cdp|upload)$/.test(k)) {
+    res = { ok: false, msg: k + ' is not available in the Chrome Web Store edition (use the GitHub edition for it).' };
   } else if (k === 'eval') {
     const code = sub(a.code || a.expr || '');
     if (await dbg(t)) {

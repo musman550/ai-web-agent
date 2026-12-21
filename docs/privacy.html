@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - AI Web Agent</title>
+<style>body{margin:0;background:#070b14;color:#e8ecf6;font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:780px;margin:0 auto;padding:48px 22px 80px}h1{font-size:34px;margin:0 0 6px}h2{font-size:20px;margin:34px 0 8px;color:#fff}p,li{color:#b6c0d8}a{color:#00d4ff}code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;font-size:14px}.up{color:#7f8aa8;font-size:14px}ul{padding-left:22px}.box{padding:14px 16px;border-radius:12px;border:1px solid rgba(74,222,128,.4);background:rgba(74,222,128,.07)}</style></head>
+<body><main>
+<p><a href="./">&larr; Back to AI Web Agent</a></p>
+<h1>Privacy Policy</h1>
+<p class="up">AI Web Agent + Auto Messenger (browser extension) &middot; Last updated: 2026-12-19</p>
+<div class="box"><b>Short version:</b> the developer does not collect, store, sell or receive any of your data. There are no analytics, no tracking and no servers operated by this project. Everything the extension keeps stays in your browser.</div>
+
+<h2>What is stored on your device</h2>
+<p>Using <code>chrome.storage.local</code> (never synced, never uploaded by the extension): your settings; API keys and "variables" you enter (for example email or phone placeholders); Auto Messenger messages and run logs; Agent run logs and recorded steps; short per-site "skills" (task text and the steps that worked) used as hints on later runs. You can delete all of it by removing the extension or using the Clear buttons.</p>
+
+<h2>What leaves your device, and where it goes</h2>
+<ul>
+<li><b>Agent mode:</b> when you run a task, a text snapshot of the page you point it at (element labels, visible text and, only if you enable it, a screenshot) is sent to the AI provider <b>you</b> configured (Anthropic, or an OpenAI-compatible endpoint such as OpenAI, OpenRouter, Gemini or a local Ollama). It is sent with <b>your</b> API key. Your instructions to the model refer to variables by name only (for example <code>{{email}}</code>), password fields are masked, and variables with secret-like names (password, token, key, pin, otp) are masked wherever they would appear. Be aware that a non-secret value you let the agent type (such as an email address) can appear in the page text that is sent, and so can any other information visible on the page you point the agent at. That provider's privacy policy applies to the data it receives.</li>
+<li><b>Auto Messenger and Bulk Q&amp;A:</b> the extension types your messages into the chat website you have open (for example a chat service you are logged in to) and reads the replies on that page. Those messages go to that website under its own terms and privacy policy. No API key is involved and nothing is sent to the developer.</li>
+<li><b>HTTP action (Agent):</b> if your task requires it, the agent may request URLs it decides on from the extension; responses are returned only to your chosen AI provider as part of that task.</li>
+<li><b>Update check:</b> the popup may request <code>https://musman550.github.io/ai-web-agent/version.json</code> (a static file on GitHub Pages) at most about twice a day to tell you if a newer version exists. GitHub may log standard request data such as your IP address, under GitHub's policy. No identifier is sent by the extension.</li>
+<li><b>Project website:</b> a tiny script lets the website detect that the extension is installed by setting an attribute on the page. It sends nothing anywhere.</li>
+</ul>
+
+<h2>Permissions, in plain words</h2>
+<ul>
+<li><b>storage / unlimitedStorage:</b> keep settings and logs locally.</li>
+<li><b>activeTab, scripting, tabs:</b> read and operate the tab you ask the extension to work on.</li>
+<li><b>sidePanel:</b> the Agent side panel. <b>alarms:</b> the optional task queue and schedule.</li>
+<li><b>Access to websites:</b> the AI chat sites listed in the extension (for Auto Messenger), and optional access to all sites that you grant only when you run Agent / Inspect on them.</li>
+<li><b>debugger</b> (GitHub edition only, not in the Chrome Web Store edition): real mouse and keyboard input and advanced inspection for a tab you are automating.</li>
+</ul>
+
+<h2>What the extension will not do</h2>
+<p>It does not run in the background watching your browsing, does not read pages you did not point it at, does not sell or share data, does not solve CAPTCHAs and does not bypass login or two-factor checks - it pauses and asks you.</p>
+
+<h2>Your choices</h2>
+<p>You can leave the API key empty (Auto Messenger, Inspect and Macro need no key), clear logs at any time, or uninstall the extension to remove all stored data. Automating third-party websites may be restricted by their terms; you are responsible for how you use it.</p>
+
+<h2>Children</h2>
+<p>The extension is not directed to children under 13 and does not knowingly collect their data.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the new date appears above. Questions or requests: open an issue at <a href="https://github.com/musman550/ai-web-agent/issues">github.com/musman550/ai-web-agent/issues</a>. The project is open source (MIT) so you can read exactly what the code does.</p>
+</main></body></html>

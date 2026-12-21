@@ -20,7 +20,17 @@ Open a chat you are logged in to (Claude, ChatGPT, Gemini, Grok, Perplexity, Dee
 It waits for you to log in if the chat box is missing, detects usage-limit replies (pause, or wait N minutes and retry), retries on errors, and resumes after a page reload.
 Note: automating consumer chat websites can conflict with their terms and trigger limits - use realistic delays, and the official API for serious work.
 
-### Install (Chrome does not allow silent installs)
+
+### One-click install: Chrome Web Store (what you asked for)
+Chrome's own prompt - **"Add AI Web Agent? [Add extension] [Cancel]"** - exists only for extensions published on the Chrome Web Store. Everything for that is prepared in `store/`:
+- `store/ai-web-agent-store.zip` (Web Store edition: no `debugger` permission, eval/cdp/upload disabled) - rebuild with `bash scripts/build_store.sh`
+- `store/LISTING.md` (name, description, permission justifications, data disclosures), `store/screenshots/*` (1280x800 + promo tile), `docs/privacy.html` (privacy policy URL)
+- `store/PUBLISH_GUIDE.md` - step by step (needs your Google developer account, one-time $5, then a review)
+- After approval: `bash scripts/set_store_url.sh "<store url>"` and push - the website's **Install** button then opens the Store page (Yes / No -> Add to Chrome).
+
+Until it is published, the website's **Install** button shows *"Install AI Web Agent? Yes / No"*: **Yes** downloads the ZIP and shows the 3 remaining steps, and the page **detects the extension automatically** (it refreshes once when you come back to the tab) and turns into *Installed*. The GitHub edition (this repo) keeps the extra `debugger`-based features (trusted input, eval, upload).
+
+### Manual install (Chrome does not allow silent installs outside the Web Store)
 - Download the ZIP from the website, unzip, `chrome://extensions` -> Developer mode -> Load unpacked.
 - Or run the installer (it downloads, unpacks to `~/AI-Web-Agent`, copies the path to the clipboard and opens `chrome://extensions`; you click *Load unpacked* once):
   - macOS/Linux: `curl -fsSL https://musman550.github.io/ai-web-agent/downloads/install-mac-linux.sh | bash`
@@ -33,7 +43,7 @@ Note: automating consumer chat websites can conflict with their terms and trigge
 - **Autonomous brain**: plan + memory + history digest, escalating recovery (warning -> deep inspect with page code and screenshot -> new strategy -> diagnostic), unlimited steps (`maxSteps = 0`), resume after interruption.
 - **Inspect everything**: `page_info` (forms, scripts, frameworks, storage keys, recent API calls), `get_source`, `eval`, `http`, raw `cdp`.
 - **Trusted input**: real mouse/keyboard through the Chrome debugger (`isTrusted=true`), synthetic fallback when something overlays the target. File upload, multi-tab.
-- **Secrets stay local**: the model only sees variable *names* (`{{email}}`, `{{password}}`); values are filled in by the extension. `{{random_password}}` / `{{random_username}}` are generated for you.
+- **Secrets stay local**: your instructions use variable *names* (`{{email}}`, `{{password}}`); the extension types the values. Password fields and secret-named variables are masked in everything the model reads (a non-secret value such as an email can still appear in page text once typed). `{{random_password}}` / `{{random_username}}` are generated for you.
 - **Export**: Playwright Python, Playwright Node, or macro JSON (re-run with no AI).
 - **Queue / schedule**: several tasks in sequence, delayed or repeating.
 - **Any LLM**: Anthropic API or any OpenAI-compatible endpoint (OpenAI, OpenRouter, Gemini OpenAI-compat, Ollama...).

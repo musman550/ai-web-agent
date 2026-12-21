@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 VER="$(python3 -c "import json;print(json.load(open('manifest.json'))['version'])")"
 OUT="docs/downloads/ai-web-agent-extension.zip"
-FILES=(manifest.json background.js agent_page.js agent.html agent.js agent.css exporter.js popup.html popup.css popup.js content.js shared.js LICENSE README.md)
+FILES=(manifest.json background.js agent_page.js agent.html agent.js agent.css exporter.js popup.html popup.css popup.js content.js shared.js site_probe.js icons/icon16.png icons/icon32.png icons/icon48.png icons/icon128.png LICENSE README.md)
 mkdir -p docs/downloads
 python3 - "$OUT" "${FILES[@]}" <<'PY'
 import sys, zipfile, os

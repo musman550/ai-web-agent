@@ -44,3 +44,8 @@ select { width: 100%; padding: 5px 6px; border-radius: 6px; border: 1px solid #2
 #upd { margin-bottom: 10px; padding: 8px 10px; border-radius: 8px; background: #12301f; border: 1px solid #2c7a4b; font-size: 12px; }
 #upd a { color: #81c995; cursor: pointer; text-decoration: underline; }
 .hint { font-size: 11px; color: #9aa0a6; margin: 10px 0 0; }
+
+#am_fill { height: 100%; width: 0; background: linear-gradient(90deg, #4285f4, #d96570); transition: width .3s; }
+#am_msgs { height: 92px; }
+.bigtimer { padding: 9px; margin-top: 8px; }
+#am_big { font-size: 30px; }
