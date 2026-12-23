@@ -1,0 +1,120 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset='utf-8'>
+  <link rel='stylesheet' href='popup.css'>
+</head>
+<body>
+  <header>
+    <div class='logo'>AI</div>
+    <div class='ht'>
+      <h1>AI Web Agent</h1>
+      <p id='site'>Checking tab...</p>
+    </div>
+  </header>
+
+  <div id='upd' hidden></div>
+  <div class='row' style='margin:0 0 10px'><button id='openAgent' class='primary'>Open Agent panel (any website)</button></div>
+  <div class='tabs'><button id='t_auto' class='on'>Auto Messenger</button><button id='t_batch'>Batch Q&amp;A</button></div>
+
+  <div id='tab-auto'>
+    <textarea id='am_msgs' placeholder='One custom message per line. Sent in order (looping) or at random. Variables: {n} {date} {time} {rand} {prev}'></textarea>
+    <div class='bigtimer'>
+      <div id='am_big'>--:--</div>
+      <div id='am_sub'>Idle</div>
+      <div class='bar'><div id='am_fill'></div></div>
+    </div>
+    <div class='grid3'>
+      <label>Seconds between messages (min)<input id='am_dmin' type='number' min='0' step='0.5'></label>
+      <label>Seconds between messages (max)<input id='am_dmax' type='number' min='0' step='0.5'></label>
+      <label>Start after (sec)<input id='am_start' type='number' min='0' step='0.5'></label>
+      <label>Max messages (0 = unlimited)<input id='am_max' type='number' min='0'></label>
+      <label>Order<select id='am_order'><option value='seq'>In order (loop)</option><option value='random'>Random</option></select></label>
+      <label>Reply timeout (s)<input id='am_to' type='number' min='10'></label>
+      <label>On limit<select id='am_limit'><option value='pause'>Pause</option><option value='wait'>Wait + retry</option></select></label>
+      <label>Retry after (min)<input id='am_limmin' type='number' min='1'></label>
+    </div>
+    <div class='checks'>
+      <label><input id='am_wait' type='checkbox'> Wait for the reply, then start the timer</label>
+      <label><input id='am_overlay' type='checkbox'> Show a floating timer on the page</label>
+    </div>
+    <div class='row'>
+      <button id='am_go' class='primary'>Start</button>
+      <button id='am_pause' disabled>Pause</button>
+      <button id='am_now' disabled>Send now</button>
+      <button id='am_stop' class='danger' disabled>Stop</button>
+    </div>
+    <div id='am_last'></div>
+    <div class='row'>
+      <button id='am_txt'>TXT</button><button id='am_json'>JSON</button><button id='am_csv'>CSV</button><button id='am_clear'>Clear log</button>
+    </div>
+    <p class='hint'>Open this popup on the AI chat tab you are logged in to, write your messages and press Start. No API key needed. It keeps running if you close the popup; a draggable timer stays on the page.</p>
+  </div>
+
+  <div id='tab-batch' hidden>
+  <textarea id='qs' placeholder='Har line mein ek question paste karein...'></textarea>
+  <div class='row meta'>
+    <span id='count'>0 questions</span>
+    <span class='links'>
+      <button id='import' class='mini'>Import file</button>
+      <button id='clearq' class='mini'>Clear</button>
+    </span>
+    <input id='file' type='file' accept='.txt,.md,.csv,.json' hidden>
+  </div>
+
+  <details>
+    <summary>Advanced settings</summary>
+    <div class='grid'>
+      <label>Delay min (s)<input data-k='delayMin' type='number' min='0' max='600' step='0.5'></label>
+      <label>Delay max (s)<input data-k='delayMax' type='number' min='0' max='600' step='0.5'></label>
+      <label>Timeout (s)<input data-k='timeout' type='number' min='10' max='1800'></label>
+      <label>Retries<input data-k='retries' type='number' min='0' max='10'></label>
+      <label>Max lines<input data-k='maxLines' type='number' min='1' max='50'></label>
+      <label>Max chars (0=off)<input data-k='maxChars' type='number' min='0'></label>
+      <label>Settle ticks<input data-k='settle' type='number' min='1' max='20'></label>
+      <label>Start from Q#<input data-k='from' type='number' min='1'></label>
+      <label>On fail
+        <select data-k='onFail'><option value='skip'>Skip &amp; continue</option><option value='stop'>Stop run</option></select>
+      </label>
+      <label>Separator
+        <select data-k='sep'><option value='line'>Har line = 1 Q</option><option value='blank'>Blank line = 1 Q</option></select>
+      </label>
+      <label>Auto-export on finish
+        <select data-k='autoExport'><option value='none'>Off</option><option value='txt'>TXT</option><option value='md'>Markdown</option><option value='json'>JSON</option><option value='csv'>CSV</option></select>
+      </label>
+    </div>
+    <label class='wide'>Prefix (question se pehle)<input data-k='prefix' type='text'></label>
+    <label class='wide'>Suffix (question ke baad)<input data-k='suffix' type='text'></label>
+    <div class='checks'>
+      <label><input data-k='strip' type='checkbox'> Markdown hatao</label>
+      <label><input data-k='stripNum' type='checkbox'> 1. / - numbering hatao</label>
+      <label><input data-k='dedupe' type='checkbox'> Duplicates hatao</label>
+      <label><input data-k='csvSafe' type='checkbox'> CSV formula-safe</label>
+    </div>
+    <button id='reset' class='mini'>Reset settings</button>
+  </details>
+
+  <div class='bar'><div id='fill'></div></div>
+  <div id='status'>Idle</div>
+
+  <div class='row'>
+    <button id='start' class='primary'>Start</button>
+    <button id='resume'>Resume</button>
+    <button id='stop' class='danger' disabled>Stop</button>
+  </div>
+  <div class='row'>
+    <button id='retry'>Retry failed</button>
+    <button id='clearr'>Clear results</button>
+  </div>
+  <div class='row'>
+    <button id='copy'>Copy</button>
+    <button id='txt'>TXT</button>
+    <button id='md'>MD</button>
+    <button id='json'>JSON</button>
+    <button id='csv'>CSV</button>
+  </div>
+  </div>
+  <script src='shared.js'></script>
+  <script src='popup.js'></script>
+</body>
+</html>

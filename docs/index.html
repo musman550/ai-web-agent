@@ -203,6 +203,19 @@ details p{color:var(--mut);margin-top:10px;font-size:15px}
 .bigok{width:74px;height:74px;border-radius:50%;margin:4px 0 14px;display:grid;place-items:center;font-size:38px;color:#052e16;background:var(--ok);box-shadow:0 0 44px rgba(74,222,128,.5)}
 .js-install.is-on{background:linear-gradient(120deg,#22c55e,#4ade80);box-shadow:0 10px 34px rgba(74,222,128,.35)}
 .zip{display:inline-block;margin-top:12px;font-size:13px;color:var(--c1);text-decoration:underline}
+
+.pbar{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:16px}
+.pbar i{display:block;height:100%;width:0;background:var(--grad);transition:width .2s}
+.ptxt{margin-top:8px;font-size:13px;color:var(--mut);min-height:18px}
+.cmock{margin:16px 0 4px;border-radius:12px;border:1px solid var(--line);background:#0b1122;overflow:hidden;font-size:12px}
+.cmock .cb{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.04)}
+.cmock .cb b{font-size:13px}.cmock .dv{display:flex;align-items:center;gap:8px;color:#cdd6f4;padding:4px 8px;border-radius:8px;animation:glow 2s ease-in-out infinite}
+.cmock .sw{width:30px;height:16px;border-radius:9px;background:#4a5370;position:relative}.cmock .sw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;animation:tg 2s ease-in-out infinite}
+@keyframes tg{0%,35%{left:2px}60%,100%{left:16px}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(0,212,255,0)}50%{box-shadow:0 0 0 4px rgba(0,212,255,.35)}}
+.cmock .cr{display:flex;gap:8px;padding:12px}.cmock .cx{padding:6px 11px;border-radius:7px;border:1px solid var(--line);color:#9aa6c5}
+.cmock .cx.hot{border-color:var(--c1);color:#fff;background:rgba(0,212,255,.15);animation:glow 2s ease-in-out .9s infinite}
+.fold{display:inline-block;max-width:100%;overflow-wrap:anywhere}
 /* footer */
 footer{padding:56px 0 70px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
 .final{padding:90px 0;text-align:center}
@@ -380,7 +393,7 @@ footer{padding:56px 0 70px;border-top:1px solid var(--line);color:var(--mut);fon
     <div class="z reveal"><h4 data-i18n="z2h">Unzip</h4><p data-i18n="z2p">Extract anywhere you will keep it, for example Documents/AI-Web-Agent.</p></div>
     <div class="z reveal"><h4 data-i18n="z3h">Load once</h4><p data-i18n="z3p">chrome://extensions &rarr; Developer mode &rarr; Load unpacked &rarr; pick the folder. Done.</p></div>
   </div>
-  <div class="note reveal"><b data-i18n="nb">Why is the last click manual?</b> <span data-i18n="nt">Chrome does not let websites or scripts install an extension silently - that is a browser security rule, not a limitation of this project. The installer does everything else; you press "Load unpacked" once. A Chrome Web Store listing would enable true one-click installs, but this project is not published there. After installing, the extension checks this site for new versions and shows an Update banner.</span></div>
+  <div class="note reveal"><b data-i18n="nb">Why two clicks are still yours</b> <span data-i18n="nt">Chrome does not let websites or scripts install an extension silently - that is a browser security rule, not a limitation of this project. Install: you press Yes, pick a folder and allow it to save the files - the website writes the whole extension there itself (no ZIP, no unzipping). Chrome then needs only two clicks from you (Developer mode, Load unpacked). A Chrome Web Store listing would make it a single click, but this project is not published there yet. After installing, the extension checks this site for new versions and shows an Update banner.</span></div>
 </div></section>
 
 <section id="install"><div class="wrap">
@@ -452,7 +465,7 @@ https://generativelanguage.googleapis.com/v1beta/openai/</div>
 <section id="faq"><div class="wrap">
   <span class="tag">FAQ</span>
   <h2 data-i18n="q_h">Questions</h2>
-  <details><summary>Does the download install itself?</summary><p>Almost. Chrome does not allow websites or scripts to install extensions silently. The installer downloads and unpacks everything and opens chrome://extensions; you click "Load unpacked" once. Updates: the extension shows a banner when a newer version is published here.</p></details>
+  <details><summary>Does the download install itself?</summary><p>Almost. Chrome does not allow websites or scripts to install extensions silently. Press Install, say Yes, pick a folder and allow the site to save the files; it writes the extension there and detects the result. Chrome itself then needs two clicks from you: Developer mode on, then Load unpacked. Updates: the extension shows a banner when a newer version is published here.</p></details>
   <details><summary>Does Auto Messenger need an API key or a Claude login?</summary><p>No API key. It works inside a chat page you are already logged in to (Claude, ChatGPT, Gemini, Grok, Perplexity, DeepSeek and others; any other chat page works in generic mode via the popup). If you are logged out it waits and tells you to sign in.</p></details>
   <details><summary>Is automating Claude.ai or ChatGPT allowed?</summary><p>Check the terms of the service you use. Many consumer chat sites restrict automated access outside their API, and heavy automation can trigger rate limits. Keep delays realistic and prefer the official API for anything serious.</p></details>
   <details><summary>Do I need an API key?</summary><p>Not for Auto Messenger, Inspect, Macro or Bulk Q&amp;A. For Agent mode you need a model: an API key (Claude, OpenAI-compatible) or a local model via Ollama. Inspect, Macro and Bulk Q&amp;A work without a key.</p></details>
@@ -477,7 +490,7 @@ https://generativelanguage.googleapis.com/v1beta/openai/</div>
     <div id="imAsk">
       <div class="mlogo">AI</div>
       <h3 id="imTitle" data-i18n="im_t">Install AI Web Agent?</h3>
-      <p data-i18n="im_p">Add this extension to your Chrome browser. You can remove it any time from chrome://extensions.</p>
+      <p data-i18n="im_p">Add this extension to your Chrome browser. Your browser will ask where to save the files (the only permission needed), then everything installs automatically. Remove it any time from chrome://extensions.</p>
       <div class="mrow"><button class="btn pri" id="imYes" data-i18n="im_yes">Yes, install</button><button class="btn" id="imNo" data-i18n="im_no">No, thanks</button></div>
     </div>
     <div id="imStore" hidden>
@@ -487,9 +500,34 @@ https://generativelanguage.googleapis.com/v1beta/openai/</div>
       <div class="wait"><i class="spin"></i><span data-i18n="im_w">Waiting for the extension... come back to this tab when you are done; it checks automatically.</span></div>
       <div class="mrow"><button class="btn" id="imCheck1" data-i18n="im_chk">I installed it - check now</button></div>
     </div>
+
+    <div id="imWork" hidden>
+      <div class="mlogo">AI</div>
+      <h3 data-i18n="w_t">Installing the files...</h3>
+      <p id="imWorkMsg" data-i18n="w_p">Choose a folder when your browser asks (a new empty folder is perfect), then allow &ldquo;Edit files&rdquo;. Everything else is automatic.</p>
+      <div class="pbar"><i id="imPb"></i></div>
+      <div class="ptxt" id="imPt"></div>
+    </div>
+    <div id="imFinish" hidden>
+      <div class="bigok">&#10003;</div>
+      <h3 data-i18n="fn_t">Files installed - 2 clicks left</h3>
+      <p><span data-i18n="fn_p">Saved in</span> <code class="fold" id="imFolder"></code></p>
+      <div class="cmock" aria-hidden="true">
+        <div class="cb"><b>Extensions</b><span class="dv">Developer mode <i class="sw"></i></span></div>
+        <div class="cr"><span class="cx hot">Load unpacked</span><span class="cx">Pack extension</span><span class="cx">Update</span></div>
+      </div>
+      <ol class="msteps">
+        <li><span data-i18n="m_3">Open</span> <code>chrome://extensions</code><button class="btn" id="imCopy2">Copy</button></li>
+        <li data-i18n="fn_2">Turn on Developer mode (top right), click Load unpacked and select the AI-Web-Agent folder shown above.</li>
+      </ol>
+      <div class="wait"><i class="spin"></i><span data-i18n="im_w">Waiting for the extension... come back to this tab when you are done; it checks automatically.</span></div>
+      <div class="mnote" data-i18n="fn_n">Chrome requires these last two clicks to come from you - that rule is what stops websites from installing extensions behind your back. Updating? Run this again and press the reload arrow on the extension card.</div>
+      <div class="mrow"><button class="btn" id="imCheck3" data-i18n="im_chk">I installed it - check now</button></div>
+    </div>
     <div id="imManual" hidden>
       <div class="mlogo">AI</div>
       <h3 data-i18n="m_t">Downloaded - 3 steps left</h3>
+      <div class="mnote" id="imNote" hidden></div>
       <ol class="msteps">
         <li class="ok"><span data-i18n="m_1">Downloaded</span> <code>ai-web-agent-extension.zip</code></li>
         <li data-i18n="m_2">Unzip it (right-click, Extract all) and keep the folder.</li>
@@ -557,13 +595,15 @@ var UR = {
  dl_tag:'Download',dl_h:'Ek minute se kam mein hasil karein',dl_p:'Free aur open source. Chrome, Edge, Brave aur dusre Chromium browsers mein chalta hai.',dl_c:'Extension: Agent, Auto Messenger, Bulk Q&A, macros aur exports ek ZIP mein (taqreeban 70 KB).',dl_btn:'Extension install karein',dl_meta:'MIT license - koi tracking nahi - updates extension ke andar bataye jate hain',
  in_h:'Ek command ka installer',in_p:'Download karta hai, unzip karta hai, folder ka path clipboard mein copy karta hai aur chrome://extensions khol deta hai.',in_win:'Download ke baad double-click karein.',
  z1h:'Download',z1p:'ZIP lein (ya installer chalayein - woh step 1 aur 2 khud kar deta hai).',z2h:'Unzip',z2p:'Aisi jagah extract karein jahan rakhna ho, jaise Documents/AI-Web-Agent.',z3h:'Ek baar Load karein',z3p:'chrome://extensions - Developer mode - Load unpacked - folder chunein. Bas.',
- nb:'Aakhri click manual kyun hai?',nt:'Chrome websites ya scripts ko extension khamoshi se install karne nahi deta - yeh browser ka security rule hai, is project ki limit nahi. Installer baqi sab kuch kar deta hai; aap sirf "Load unpacked" dabate hain. Chrome Web Store listing se one-click install mumkin hoti, lekin yeh project wahan published nahi hai. Install ke baad extension is site se naye version check karta hai aur Update banner dikhata hai.',
+ nb:'Do click ab bhi aapke kyun hain',nt:'Install: Yes dabayein, folder chunein aur files save karne ki ijazat dein - website poora extension wahan khud likh deti hai (na ZIP, na unzip). Phir Chrome ko sirf do click chahiye (Developer mode, Load unpacked). Chrome Web Store listing se ek click mumkin hoti, lekin yeh project wahan abhi published nahi hai. Install ke baad extension is site se naye version check karta hai aur Update banner dikhata hai.',
  sf5h:'Har site ki terms dekhein',sf5p:'Auto Messenger normal logged-in chat page chalata hai. Consumer chat sites (Claude.ai, ChatGPT...) ko automate karna unki terms se takra sakta hai aur usage limit ya account action ho sakta hai. Realistic delay rakhein; serious kaam ke liye official API use karein.',
- im_t:'AI Web Agent install karein?',im_p:'Yeh extension aapke Chrome browser mein add hoga. Kabhi bhi chrome://extensions se hata sakte hain.',im_yes:'Haan, install karein',im_no:'Nahi, shukriya',
+ im_t:'AI Web Agent install karein?',im_p:'Yeh extension aapke Chrome mein add hoga. Browser poochega ke files kahan save karni hain (yehi ek permission chahiye), phir sab kuch khud install hoga. Kabhi bhi chrome://extensions se hata sakte hain.',im_yes:'Haan, install karein',im_no:'Nahi, shukriya',
  is_t:'Bas ek step',is_p:'Chrome Web Store ka page naye tab mein khul gaya. <b>Add to Chrome</b> dabayein, phir Chrome ke prompt mein <b>Add extension</b>.',im_w:'Extension ka intezar... kaam ke baad is tab par wapas aayein; khud check ho jata hai.',im_chk:'Install kar liya - ab check karein',
  m_t:'Download ho gaya - 3 steps baaqi',m_1:'Download ho gaya',m_2:'Unzip karein (right-click, Extract all) aur folder rakhein.',m_3:'Kholein',m_4:'Developer mode ON karein, Load unpacked dabayein, unzip kiya hua folder chunein.',m_n:'Ek click mein kyun nahi? Chrome ka one-click "Add extension?" prompt sirf Chrome Web Store par published extensions ke liye hota hai. Yeh abhi wahan published nahi hai.',m_adv:'One-command installer',
  n_t:'Abhi detect nahi hua',n_p:'Abhi install kiya hai to chrome://extensions mein ON hona chahiye aur yeh page reload hona chahiye. Phir dobara check karein.',n_b:'Dobara check karein',n_s:'Steps dikhayein',
  d_ok:'Install ho gaya',o_1:'Pin karein: Chrome mein puzzle icon, phir AI Web Agent ke saath pin.',o_2:'Claude, ChatGPT ya Gemini kholein (login ke saath), icon dabayein, Auto Messenger chunein.',o_3:'AI agent ke liye: icon, Open Agent panel, Settings, API key daalein.',o_b:'Theek hai',dl_zip:'ya sirf ZIP download karein',
+ w_t:'Files install ho rahi hain...',w_p:'Browser poochay to koi folder chunein (naya khali folder behtar hai) aur "Edit files" allow karein. Baaqi sab automatic hai.',
+ fn_t:'Files install ho gayi - 2 click baaqi',fn_p:'Yahan save hui',fn_2:'Developer mode ON karein (top right), Load unpacked dabayein aur upar dikhaya hua AI-Web-Agent folder chunein.',fn_n:'Yeh aakhri do click Chrome aap se hi karwata hai - isi rule ki wajah se websites chupke se extension install nahi kar sakti. Update karna ho to yehi dobara chalayein aur extension card par reload arrow dabayein.',
  q_h:'Sawalat',fin_h:'Apne browser ko dimaag dein.',fin_p:'Free, open source aur padhne mein aasan. Madad kare to repo ko star karein.',fin_b:'GitHub par kholein'
 };
 var lang = 'en';
@@ -726,7 +766,7 @@ frame();
   var cfg = { chromeStoreUrl:'', edgeStoreUrl:'' };
   try{ fetch('config.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){ cfg = Object.assign(cfg, j||{}); }).catch(function(){}); }catch(e){}
   var ZIP = 'downloads/ai-web-agent-extension.zip';
-  var states = ['imAsk','imStore','imManual','imDone','imNot'];
+  var states = ['imAsk','imStore','imManual','imWork','imFinish','imDone','imNot'];
   var lastWait = 'imManual';
   function show(id){ states.forEach(function(x){ $(x).hidden = x!==id; }); }
   function ver(){ return document.documentElement.getAttribute('data-ai-web-agent'); }
@@ -744,10 +784,52 @@ frame();
   }
   function openM(){ modal.hidden = false; document.body.style.overflow = 'hidden'; if(ver()){ markInstalled(); show('imDone'); } else show('imAsk'); setTimeout(function(){ var f = modal.querySelector('.btn:not([hidden])'); if(f && f.offsetParent) f.focus(); }, 30); }
   function closeM(){ modal.hidden = true; document.body.style.overflow = ''; ss('wa-install-wait', null); }
+  function zipFlow(note){
+    var a = document.createElement('a'); a.href = ZIP; a.download = 'ai-web-agent-extension.zip'; document.body.appendChild(a); a.click(); a.remove();
+    lastWait = 'imManual';
+    var n = $('imNote'); if(note){ n.textContent = note; n.hidden = false; } else { n.hidden = true; }
+    show('imManual');
+  }
+  function setProg(done, total, msg){ $('imPb').style.width = Math.round(total ? done/total*100 : 0) + '%'; $('imPt').textContent = msg || ''; }
+  async function express(){
+    show('imWork'); setProg(0, 1, '');
+    var root;
+    try{ root = await window.showDirectoryPicker({ id:'ai-web-agent', mode:'readwrite' }); }
+    catch(e){
+      if(e && e.name === 'AbortError'){ ss('wa-install-wait', null); show('imAsk'); return; }
+      zipFlow('Could not open the folder picker (' + (e && e.message ? e.message : e) + '). Using the ZIP instead.'); return;
+    }
+    try{
+      var r0 = await fetch('downloads/ext/files.json', { cache:'no-store' });
+      if(!r0.ok) throw new Error('file list unavailable');
+      var list = await r0.json();
+      var dir = await root.getDirectoryHandle('AI-Web-Agent', { create:true });
+      for(var i = 0; i < list.files.length; i++){
+        var f = list.files[i], parts = f.split('/'), d = dir;
+        setProg(i, list.files.length, 'Writing ' + f + ' (' + (i+1) + '/' + list.files.length + ')');
+        for(var k = 0; k < parts.length - 1; k++) d = await d.getDirectoryHandle(parts[k], { create:true });
+        var r = await fetch('downloads/ext/' + f, { cache:'no-store' });
+        if(!r.ok) throw new Error('could not fetch ' + f);
+        var buf = await r.arrayBuffer();
+        var fh = await d.getFileHandle(parts[parts.length - 1], { create:true });
+        var w = await fh.createWritable(); await w.write(buf); await w.close();
+      }
+      setProg(list.files.length, list.files.length, 'Verifying...');
+      var mf = await (await dir.getFileHandle('manifest.json')).getFile();
+      var mj = JSON.parse(await mf.text());
+      if(mj.version !== list.version) throw new Error('verification failed');
+      setProg(1, 1, 'Done: ' + list.files.length + ' files');
+      $('imFolder').textContent = (root.name || 'chosen folder') + ' \u203A AI-Web-Agent';
+      lastWait = 'imFinish'; ss('wa-install-wait', '1'); show('imFinish');
+    }catch(e){
+      zipFlow('Could not write the files (' + (e && e.message ? e.message : e) + '). Using the ZIP instead.');
+    }
+  }
   function yes(){
     ss('wa-install-wait','1');
     if(cfg.chromeStoreUrl){ window.open(cfg.chromeStoreUrl, '_blank', 'noopener'); lastWait = 'imStore'; show('imStore'); }
-    else { var a = document.createElement('a'); a.href = ZIP; a.download = 'ai-web-agent-extension.zip'; document.body.appendChild(a); a.click(); a.remove(); lastWait = 'imManual'; show('imManual'); }
+    else if(typeof window.showDirectoryPicker === 'function'){ express(); }
+    else zipFlow('');
   }
   document.querySelectorAll('.js-install').forEach(function(b){ b.addEventListener('click', function(ev){ ev.preventDefault(); openM(); }); });
   $('imYes').addEventListener('click', yes);
@@ -757,15 +839,17 @@ frame();
   modal.addEventListener('click', function(ev){ if(ev.target === modal) closeM(); });
   document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && !modal.hidden) closeM(); });
   function recheck(){ ss('wa-install-check','1'); ss('wa-install-wait', null); location.reload(); }
-  ['imCheck1','imCheck2','imAgain'].forEach(function(id){ $(id).addEventListener('click', recheck); });
-  $('imSteps').addEventListener('click', function(){ show(cfg.chromeStoreUrl ? 'imStore' : 'imManual'); ss('wa-install-wait','1'); });
+  ['imCheck1','imCheck2','imCheck3','imAgain'].forEach(function(id){ $(id).addEventListener('click', recheck); });
+  $('imSteps').addEventListener('click', function(){ show(cfg.chromeStoreUrl ? 'imStore' : (lastWait === 'imFinish' ? 'imFinish' : 'imManual')); ss('wa-install-wait','1'); });
   $('imAdv').addEventListener('click', closeM);
-  $('imCopy').addEventListener('click', function(){
-    var b = $('imCopy'), txt = 'chrome://extensions';
-    var done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1400); };
+  function copyAddr(btn){
+    var txt = 'chrome://extensions';
+    var done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1400); };
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
     else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); done(); }
-  });
+  }
+  $('imCopy').addEventListener('click', function(){ copyAddr($('imCopy')); });
+  $('imCopy2').addEventListener('click', function(){ copyAddr($('imCopy2')); });
   window.addEventListener('ai-web-agent-installed', function(){ markInstalled(); if(!modal.hidden) show('imDone'); });
   setInterval(function(){ if(ver()){ markInstalled(); if(!modal.hidden && $('imDone').hidden) show('imDone'); } }, 1000);
   document.addEventListener('visibilitychange', function(){

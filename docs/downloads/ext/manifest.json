@@ -1,0 +1,103 @@
+{
+  "manifest_version": 3,
+  "name": "AI Web Agent + Auto Messenger",
+  "version": "6.0.0",
+  "description": "Autonomous AI browser agent, plus Auto Messenger: custom messages with a countdown timer on any AI chat (no API key), bulk Q&A, Python/Node export.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "activeTab",
+    "tabs",
+    "sidePanel",
+    "debugger",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://grok.com/*",
+    "https://www.perplexity.ai/*",
+    "https://copilot.microsoft.com/*",
+    "https://chat.deepseek.com/*",
+    "https://chat.mistral.ai/*",
+    "https://poe.com/*",
+    "https://www.meta.ai/*",
+    "https://chat.qwen.ai/*",
+    "https://www.kimi.com/*",
+    "https://huggingface.co/chat/*",
+    "https://duck.ai/*",
+    "https://you.com/*",
+    "https://chat.z.ai/*",
+    "https://aistudio.google.com/*",
+    "https://www.bing.com/chat*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Batch Q&A",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://grok.com/*",
+        "https://www.perplexity.ai/*",
+        "https://copilot.microsoft.com/*",
+        "https://chat.deepseek.com/*",
+        "https://chat.mistral.ai/*",
+        "https://poe.com/*",
+        "https://www.meta.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://www.kimi.com/*",
+        "https://huggingface.co/chat/*",
+        "https://duck.ai/*",
+        "https://you.com/*",
+        "https://chat.z.ai/*",
+        "https://aistudio.google.com/*",
+        "https://www.bing.com/chat*"
+      ],
+      "js": [
+        "shared.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://musman550.github.io/ai-web-agent/*"
+      ],
+      "js": [
+        "site_probe.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "agent.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "114",
+  "homepage_url": "https://musman550.github.io/ai-web-agent/"
+}

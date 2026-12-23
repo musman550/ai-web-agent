@@ -16,5 +16,13 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(f, "ai-web-agent/" + f)
 print("built", out, os.path.getsize(out), "bytes,", len(files), "files")
 PY
+# unpacked copy for the website's "Express install" (File System Access API writes these files into a folder the user picks)
+rm -rf docs/downloads/ext && mkdir -p docs/downloads/ext
+for f in "${FILES[@]}"; do mkdir -p "docs/downloads/ext/$(dirname "$f")"; cp "$f" "docs/downloads/ext/$f"; done
+python3 - "$VER" "${FILES[@]}" <<'PY'
+import json, sys
+json.dump({"version": sys.argv[1], "files": sys.argv[2:]}, open("docs/downloads/ext/files.json", "w"), indent=1)
+print("ext/files.json:", len(sys.argv) - 2, "files")
+PY
 printf '{\n  "version": "%s",\n  "zip": "downloads/ai-web-agent-extension.zip",\n  "released": "%s"\n}\n' "$VER" "$(date -u +%F)" > docs/version.json
 echo "version.json -> $VER"

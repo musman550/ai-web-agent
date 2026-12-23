@@ -28,7 +28,7 @@ Chrome's own prompt - **"Add AI Web Agent? [Add extension] [Cancel]"** - exists 
 - `store/PUBLISH_GUIDE.md` - step by step (needs your Google developer account, one-time $5, then a review)
 - After approval: `bash scripts/set_store_url.sh "<store url>"` and push - the website's **Install** button then opens the Store page (Yes / No -> Add to Chrome).
 
-Until it is published, the website's **Install** button shows *"Install AI Web Agent? Yes / No"*: **Yes** downloads the ZIP and shows the 3 remaining steps, and the page **detects the extension automatically** (it refreshes once when you come back to the tab) and turns into *Installed*. The GitHub edition (this repo) keeps the extra `debugger`-based features (trusted input, eval, upload).
+Until it is published, the website's **Install** button shows *"Install AI Web Agent? Yes / No"*. **Yes** opens your browser's folder picker ("Edit files?" is the only permission) and the page **writes the whole extension into that folder itself** (File System Access API: no ZIP, no unzip). Then only Chrome's own two clicks remain (Developer mode, Load unpacked), and the page **detects the extension automatically** (it refreshes once when you come back to the tab) and turns into *Installed*. Browsers without that API fall back to the ZIP download. Re-running it updates the files in place (then press the reload arrow on the extension card). The GitHub edition (this repo) keeps the extra `debugger`-based features (trusted input, eval, upload).
 
 ### Manual install (Chrome does not allow silent installs outside the Web Store)
 - Download the ZIP from the website, unzip, `chrome://extensions` -> Developer mode -> Load unpacked.

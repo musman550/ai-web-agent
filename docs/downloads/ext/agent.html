@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <link rel='stylesheet' href='agent.css'>
+</head>
+<body>
+  <header>
+    <div class='logo'>AI</div>
+    <div class='ht'><h1>AI Web Agent</h1><p id='state'>Idle</p></div>
+    <span id='tok' class='tok'></span>
+  </header>
+  <nav>
+    <button data-tab='agent' class='on'>Agent</button>
+    <button data-tab='queue'>Queue</button>
+    <button data-tab='macro'>Macro</button>
+    <button data-tab='inspect'>Inspect</button>
+    <button data-tab='settings'>Settings</button>
+  </nav>
+
+  <section id='tab-agent'>
+    <textarea id='task' placeholder='Task likhein, e.g. "https://example.com par jao aur mere variables use karke account banao" ya "is page se saari prices nikalo"'></textarea>
+    <div class='row'>
+      <button id='run' class='primary'>Run</button>
+      <button id='resume'>Resume</button>
+      <button id='pause'>Pause</button>
+      <button id='stop' class='danger'>Stop</button>
+    </div>
+    <div id='confirmBox' class='box warn' hidden>
+      <div id='confirmText'></div>
+      <div class='row'><button id='allow' class='primary'>Allow</button><button id='deny' class='danger'>Deny</button></div>
+    </div>
+    <div id='askBox' class='box info' hidden>
+      <div id='askText'></div>
+      <input id='askIn' type='text' placeholder='Reply / code (CAPTCHA ya OTP khud tab mein solve karke Continue dabayein)'>
+      <div class='row'><button id='askGo' class='primary'>Continue</button></div>
+    </div>
+    <div id='creds' class='box ok' hidden></div>
+    <div id='plan' class='box info' hidden></div>
+    <div id='log'></div>
+    <div class='row'>
+      <button id='exPy'>Python</button>
+      <button id='exJs'>Node JS</button>
+      <button id='exMacro'>Macro JSON</button>
+      <button id='exCopy'>Copy log</button>
+    </div>
+  </section>
+
+  <section id='tab-queue' hidden>
+    <textarea id='qTasks' placeholder='Har line = 1 task. Sab sequence mein chalenge (naya tab, background mein).'></textarea>
+    <div class='grid2'>
+      <label>Start after (min)<input id='qDelay' type='number' min='0' value='0'></label>
+      <label>Repeat every (min, 0=once)<input id='qRepeat' type='number' min='0' value='0'></label>
+    </div>
+    <div class='row'><button id='qAdd' class='primary'>Add to queue</button></div>
+    <div id='qList'></div>
+  </section>
+
+  <section id='tab-macro' hidden>
+    <textarea id='macro' placeholder='[{"a":"goto","url":"https://example.com"},{"a":"click","sel":"#login","txt":"Log in"},{"a":"type","sel":"#email","text":"{{email}}"}]'></textarea>
+    <div class='row'><button id='macroRun' class='primary'>Run macro (no AI)</button><button id='macroLoad'>Load last agent run</button></div>
+    <p class='hint'>Actions: goto, click, type, select, check, press, scroll, hover, wait, wait_for, extract, ask_user, back. Target: sel (CSS) ya txt (visible label). Secrets {{var}} se (Settings).</p>
+  </section>
+
+  <section id='tab-inspect' hidden>
+    <div class='row'><button id='insp' class='primary'>Inspect page</button><button id='inspInfo'>+ Page info</button><button id='inspSrc'>+ Source</button><button id='inspAll'>All</button><button id='inspCopy'>Copy</button></div>
+    <pre id='inspOut'></pre>
+  </section>
+
+  <section id='tab-settings' hidden>
+    <div class='grid2'>
+      <label>Provider<select data-k='provider'><option value='anthropic'>Anthropic (Claude)</option><option value='openai'>OpenAI-compatible (OpenAI, OpenRouter, Gemini, Ollama...)</option></select></label>
+      <label>Model<input data-k='model' type='text'></label>
+      <label class='wide'>API key<input data-k='apiKey' type='password' autocomplete='off'></label>
+      <label class='wide'>Base URL (OpenAI-compatible)<input data-k='baseUrl' type='text'></label>
+      <label>Max steps (0 = unlimited)<input data-k='maxSteps' type='number' min='0' max='100000'></label>
+      <label>Step delay (ms)<input data-k='stepDelay' type='number' min='0' max='5000'></label>
+      <label>Actions / reply<input data-k='maxActions' type='number' min='1' max='100'></label>
+      <label>History pairs<input data-k='history' type='number' min='2' max='40'></label>
+      <label>Give up after N stuck<input data-k='giveUpAt' type='number' min='3' max='100'></label>
+      <label>Page text chars<input data-k='textChars' type='number' min='500' max='20000'></label>
+      <label>Max elements<input data-k='maxElements' type='number' min='20' max='2000'></label>
+    </div>
+    <div class='checks'>
+      <label><input data-k='autopilot' type='checkbox'> Autopilot (confirm kabhi nahi)</label>
+      <label><input data-k='trustedInput' type='checkbox'> Trusted input (real mouse/keyboard via debugger)</label>
+      <label><input data-k='autoVision' type='checkbox'> Stuck hone par auto screenshot</label>
+      <label><input data-k='screenshots' type='checkbox'> Har step screenshot (vision model)</label>
+    </div>
+    <label class='wide'>Variables (JSON) - AI sirf naam dekhta hai, value nahi<textarea data-k='vars' id='vars' placeholder='{"email":"me@mail.com","password":"...","full_name":"Ali Khan","phone":"+92..."}'></textarea></label>
+    <div class='row'><button id='save' class='primary'>Save settings</button></div>
+    <p class='hint' id='saveMsg'></p>
+  </section>
+
+  <script src='exporter.js'></script>
+  <script src='agent.js'></script>
+</body>
+</html>

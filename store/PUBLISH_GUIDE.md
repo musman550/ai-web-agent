@@ -20,7 +20,8 @@ bash publish_github.sh ai-web-agent        # ya git commit + push
 ```
 Uske baad website ka **Install** button -> "Install AI Web Agent? Yes / No" -> Yes -> Chrome Web Store page khulta hai -> **Add to Chrome** -> Chrome ka apna "Add extension?" prompt -> install. Website khud "Installed" detect kar leti hai.
 
-## Edge (free)
+## Edge (free) - sabse aasan shuruaat
+Edge Add-ons mein publish karne ki **fee nahi** aur review aksar jaldi hota hai; yeh Chrome store ka $5 diye bina one-click install ka asli tareeqa de deta hai (sirf Edge users ke liye).
 https://partner.microsoft.com/dashboard/microsoftedge -> wahi zip upload. Edge Add-ons ki fee nahi hai (sirf Edge users ke liye).
 
 ## Agar reject ho jaye
